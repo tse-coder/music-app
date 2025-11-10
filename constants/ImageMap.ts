@@ -8,6 +8,9 @@ const images:any = {
   concert: require("@/assets/images/pics/concert.jpg"),
   musician: require("@/assets/images/pics/musician.jpg"),
   road: require("@/assets/images/pics/road.jpg"),
-  wonder: require("@/assets/images/pics/wonder.jpg")
+  wonder: require("@/assets/images/pics/wonder.jpg"),
+  // for the avatar
+  profile: require("@/assets/images/pics/pp.png"),
+  cover: require("@/assets/images/pics/profile-back.png")
 };
 export default images

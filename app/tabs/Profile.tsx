@@ -1,12 +1,23 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import Avatar from "@/components/profile/Avatar";
+import FilteredDisplay from "@/components/profile/FilteredDisplay";
+import Filterer from "@/components/profile/Filterer";
+import { Filter, musicFilters } from "@/constants/musicList";
+import { FilterContext } from "@/context/FilterContext";
+import React, { useState } from "react";
+import { View } from "react-native";
 
 const Profile = () => {
-  return (
-    <View>
-      <Text>Profile</Text>
-    </View>
-  )
-}
+  const [filters, setFilters] = useState<Filter[]>(musicFilters);
 
-export default Profile
+  return (
+    <FilterContext.Provider value={{ filters, setFilters }}>
+      <View className="flex-1 bg-gray-950">
+        <Avatar />
+        <Filterer />
+        <FilteredDisplay />
+      </View>
+    </FilterContext.Provider>
+  );
+};
+
+export default Profile;

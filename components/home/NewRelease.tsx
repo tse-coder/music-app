@@ -1,29 +1,31 @@
 import images from "@/constants/ImageMap";
+import { NavigatorProps } from "@/types/props";
 import { useNavigation } from "@react-navigation/native";
 import { Heart, Play } from "lucide-react-native";
 import React from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 
-interface Music {
+export interface Music {
   title: string;
   author: string;
   type: string;
   image: string;
+  id: number;
 }
 
-const musics: Music[] = [
-  { title: "I don't miss you", author: "Last of us", type: "Album", image: 'street' },
+export const musics: Music[] = [
+  { title: "I don't miss you", author: "Last of us", type: "Album", image: 'street',id:1 },
 ];
 
 const NewRlease = () => {
-  // Call the hook inside the component
-  const navigator = useNavigation();
+  
+  const navigator = useNavigation<NavigatorProps>();
 
   return (
     <View className="flex flex-col gap-2 py-4 px-5">
       <Text className="text-gray-50 text-2xl py-5">New Realise</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        {musics.map(({ title, author, image, type }: Music, i) => (
+        {musics.map(({ title, author, image, type,id }: Music, i) => (
           <View
             key={i}
             className="bg-[#101010] flex flex-row justify-between rounded-xl overflow-hidden w-100"
@@ -50,8 +52,7 @@ const NewRlease = () => {
                 </Pressable>
                 <Pressable
                   onPress={() => {
-                    // @ts-ignore
-                    navigator.navigate("music", { id: i })
+                    navigator.navigate("music", { id })
                   }}
                 >
                   <Play width={24} height={24} color={"#fafafa"} />
